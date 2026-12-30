@@ -7,8 +7,7 @@
 // carries CVE-2021-38561 (GO-2021-0113): a malformed BCP-47 language tag makes
 // language.Parse panic. parseHandler passes the untrusted Accept-Language header
 // straight into language.Parse with no validation, so the fault is attacker
-// reachable on purpose. Do not "fix" that call — the whole point is that it stays
-// vulnerable and visible to the scanner.
+// reachable on purpose, so the call is visible to the scanner as a real finding.
 package main
 
 import (
@@ -44,7 +43,7 @@ func parseHandler(w http.ResponseWriter, r *http.Request) {
 	}()
 	// Deliberately vulnerable: the raw, untrusted header flows straight into
 	// language.Parse with no sanitisation, which is the reachable, attacker-tainted
-	// path the scanner reports. Do not validate or guard tag before this call.
+	// path the scanner reports.
 	tag := r.Header.Get("Accept-Language")
 	parsed, _ := language.Parse(tag)
 	_, _ = io.WriteString(w, parsed.String())

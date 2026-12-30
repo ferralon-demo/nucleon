@@ -59,9 +59,9 @@ func request(t *testing.T, header string) int {
 
 const craftedHeader = "en-t-en-orm" // malformed BCP-47 tag that faults x/text v0.3.6 (CVE-2021-38561)
 
-// TestCraftedHeaderBeaconsSeedOnce is the behaviour this mission adds: the crafted
+// TestCraftedHeaderBeaconsSeedOnce is the behaviour of the recover-and-beacon handler: the crafted
 // header crashes language.Parse, the handler recovers, beacons the seed exactly
-// once, and answers 500. It fails on the pre-mission handler (no recover, no beacon).
+// once, and answers 500. It fails on a handler without them (no recover, no beacon).
 func TestCraftedHeaderBeaconsSeedOnce(t *testing.T) {
 	const secret = "seed-abc123"
 	rec := &oobRecorder{}
